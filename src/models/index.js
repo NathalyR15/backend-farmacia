@@ -14,6 +14,8 @@ const Venta = require('./Venta');
 const DetalleVenta = require('./DetalleVenta');
 const MetodoPago = require('./MetodoPago');
 const DetalleMetodoPago = require('./DetalleMetodoPago');
+const Devolucion = require('./Devolucion');
+const Configuracion = require('./Configuracion');
 
 /* =======================================================
  * ASOCIACIONES (todas 1:M, siguiendo el diagrama relacional)
@@ -75,6 +77,26 @@ DetalleMetodoPago.belongsTo(Venta, { foreignKey: 'id_venta', as: 'venta' });
 MetodoPago.hasMany(DetalleMetodoPago, { foreignKey: 'id_metodo_pago', as: 'detalles' });
 DetalleMetodoPago.belongsTo(MetodoPago, { foreignKey: 'id_metodo_pago', as: 'metodoPago' });
 
+// Medicamento 1:M Devolucion
+Medicamento.hasMany(Devolucion, { foreignKey: 'id_medicamento', as: 'devoluciones' });
+Devolucion.belongsTo(Medicamento, { foreignKey: 'id_medicamento', as: 'medicamento' });
+
+// Cliente 1:M Devolucion (devoluciones de cliente)
+Cliente.hasMany(Devolucion, { foreignKey: 'id_cliente', as: 'devoluciones' });
+Devolucion.belongsTo(Cliente, { foreignKey: 'id_cliente', as: 'cliente' });
+
+// Proveedor 1:M Devolucion (devoluciones hacia proveedor)
+Proveedor.hasMany(Devolucion, { foreignKey: 'id_proveedor', as: 'devoluciones' });
+Devolucion.belongsTo(Proveedor, { foreignKey: 'id_proveedor', as: 'proveedor' });
+
+// Venta 1:M Devolucion (opcional, cuando la devolucion viene de una venta)
+Venta.hasMany(Devolucion, { foreignKey: 'id_venta', as: 'devoluciones' });
+Devolucion.belongsTo(Venta, { foreignKey: 'id_venta', as: 'venta' });
+
+// Compra 1:M Devolucion (opcional, cuando la devolucion va hacia una compra)
+Compra.hasMany(Devolucion, { foreignKey: 'id_compra', as: 'devoluciones' });
+Devolucion.belongsTo(Compra, { foreignKey: 'id_compra', as: 'compra' });
+
 module.exports = {
   sequelize,
   CasaMedica,
@@ -90,5 +112,7 @@ module.exports = {
   Venta,
   DetalleVenta,
   MetodoPago,
-  DetalleMetodoPago
+  DetalleMetodoPago,
+  Devolucion,
+  Configuracion
 };

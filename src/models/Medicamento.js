@@ -48,6 +48,11 @@ const Medicamento = sequelize.define('Medicamento', {
     allowNull: false,
     defaultValue: 0
   },
+  stock_minimo_medicamento: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 10
+  },
   id_presentacion: {
     type: DataTypes.INTEGER,
     allowNull: false

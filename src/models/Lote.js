@@ -30,6 +30,14 @@ const Lote = sequelize.define('Lote', {
     allowNull: false,
     defaultValue: 0
   },
+  motivo_baja: {
+    type: DataTypes.STRING(255),
+    allowNull: true
+  },
+  fecha_baja: {
+    type: DataTypes.DATEONLY,
+    allowNull: true
+  },
   id_medicamento: {
     type: DataTypes.INTEGER,
     allowNull: false

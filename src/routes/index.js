@@ -2,7 +2,12 @@ const { Router } = require('express');
 
 const router = Router();
 
+router.use('/auth', require('./auth.routes'));
 router.use('/dashboard', require('./dashboard.routes'));
+router.use('/reportes', require('./reporte.routes'));
+router.use('/devoluciones', require('./devolucion.routes'));
+router.use('/configuracion', require('./configuracion.routes'));
+router.use('/notificaciones', require('./notificacion.routes'));
 router.use('/casas-medicas', require('./casaMedica.routes'));
 router.use('/proveedores', require('./proveedor.routes'));
 router.use('/presentaciones', require('./presentacion.routes'));
